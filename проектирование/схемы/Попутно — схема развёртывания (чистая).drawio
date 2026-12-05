@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T12:45:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="deployment-clean" name="Схема развёртывания">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="os" value="ОС Windows 11 / Docker 27.4.0" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=10;shape=cube;size=14;direction=south;fontStyle=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="30" width="960" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="compose" value="Docker Compose 2.31.0" style="verticalAlign=top;align=left;spacingTop=6;spacingLeft=10;shape=cube;size=12;direction=south;fontStyle=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="110" y="70" width="900" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="web_docker" value="Docker 27.4.0 / Alpine Linux" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=10;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="140" y="250" width="330" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="web_srv" value="Web Server / Nginx 1.27" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=8;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="165" y="285" width="280" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="web_comp" value="React bundle&#xa;Vite 5.4.10" style="shape=module;jettyWidth=18;jettyHeight=9;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="200" y="325" width="210" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="api_docker" value="Docker 27.4.0 / Alpine Linux" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=10;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="250" width="370" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="api_srv" value="Application Server" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=8;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="625" y="285" width="320" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="api_comp" value="Node.js 22 / Express 5.1.0&#xa;pg 8.16.3 / Multer 2.0.2&#xa;Tesseract OCR / Poppler" style="shape=module;jettyWidth=18;jettyHeight=9;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="655" y="320" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db_docker" value="Docker 27.4.0 / Debian Linux" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=10;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="95" width="370" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db_srv" value="Database Server" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=8;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="625" y="125" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="db_cyl" value="PostgreSQL 18" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="705" y="150" width="160" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="Web Browser / Google Chrome" style="verticalAlign=top;align=center;spacingTop=6;shape=cube;size=10;direction=south;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="140" y="590" width="330" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="browser_comp" value="React 18.3.1 / Fetch API&#xa;Lucide React 1.60.0" style="shape=module;jettyWidth=18;jettyHeight=9;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#000000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="195" y="625" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTP 1.1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="browser" target="web_docker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="HTTP 1.1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="web_docker" target="api_docker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="TCP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="db_docker" target="api_docker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,55 @@
+name: poputno
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: poputno
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the project .env}
+    volumes:
+      - db_data:/var/lib/postgresql
+      - type: bind
+        source: ./проектирование/база-данных/001_schema.sql
+        target: /docker-entrypoint-initdb.d/001_schema.sql
+        read_only: true
+      - type: bind
+        source: ./backend/src/data/destinations.sql
+        target: /docker-entrypoint-initdb.d/002_destinations.sql
+        read_only: true
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "poputno"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      TRUST_PROXY: "1"
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: poputno
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the project .env}
+      UPLOAD_DIR: /app/var/receipts
+    volumes:
+      - receipts:/app/var/receipts
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>{if(!r.ok) process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  db_data:
+  receipts:
