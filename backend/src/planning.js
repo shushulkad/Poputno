@@ -655,7 +655,6 @@ async function saveExpense(req, res, editing) {
       const amount = decimalAmount(units, digits);
       const payer = id(body.paidById ?? old?.paid_by ?? req.user.id);
       const spent = date(body.date ?? old?.spent_iso, 'Дата расхода');
-      if (trip.startDate && spent < trip.startDate) throw new HttpError(400, 'Дата расхода не может быть раньше начала поездки.');
       const splitMode = body.splitMode ?? old?.split_mode ?? 'equal';
       if (!['equal', 'items'].includes(splitMode)) throw new HttpError(400, 'Проверьте способ разделения расхода.');
       let items;

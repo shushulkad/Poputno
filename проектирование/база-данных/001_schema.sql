@@ -24,8 +24,6 @@ CREATE TABLE destinations (
 CREATE TABLE trips (
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, -- Идентификатор поездки
  owner_id bigint NOT NULL REFERENCES users(id), -- Организатор поездки
- destination_id bigint REFERENCES destinations(id) ON DELETE RESTRICT, -- Направление из справочника
- custom_destination varchar(200), -- Собственное направление только при отсутствии ссылки на справочник
  title varchar(160) NOT NULL CHECK (btrim(title) <> ''), -- Название поездки
  status varchar(12) NOT NULL DEFAULT 'planning' CHECK (status IN ('planning','ready','completed')), -- Этап поездки
  start_date date, -- Утверждённая дата начала
@@ -36,9 +34,7 @@ CREATE TABLE trips (
  invite_expires_at timestamptz, -- Срок действия ссылки
  created_at timestamptz NOT NULL DEFAULT now(), -- Время создания поездки
  CHECK ((start_date IS NULL AND end_date IS NULL) OR (start_date IS NOT NULL AND end_date IS NOT NULL AND end_date >= start_date)),
- CHECK ((invite_token_hash IS NULL) = (invite_expires_at IS NULL)),
- CHECK (destination_id IS NULL OR custom_destination IS NULL),
- CHECK (custom_destination IS NULL OR btrim(custom_destination) <> '')
+ CHECK ((invite_token_hash IS NULL) = (invite_expires_at IS NULL))
 );
 CREATE TABLE trip_members (
  trip_id bigint NOT NULL REFERENCES trips(id) ON DELETE CASCADE, -- Поездка
@@ -101,7 +97,6 @@ CREATE TABLE expense_shares (
 );
 -- Индексы для частых запросов, без отдельных таблиц агрегатов.
 CREATE INDEX trips_owner_idx ON trips(owner_id);
-CREATE INDEX trips_destination_idx ON trips(destination_id);
 CREATE INDEX trip_members_user_idx ON trip_members(user_id,trip_id);
 CREATE INDEX route_items_order_idx ON route_items(trip_id,day_number,sort_order);
 CREATE INDEX polls_trip_idx ON polls(trip_id);

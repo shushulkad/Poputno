@@ -25,13 +25,8 @@ DO $migration$
 BEGIN
  IF NOT EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = 'route_items'::regclass AND attname = 'city_id' AND NOT attisdropped) THEN
   ALTER TABLE route_items ADD COLUMN city_id bigint REFERENCES route_cities(id) ON DELETE SET NULL;
-  INSERT INTO route_cities (trip_id, destination_id, custom_city)
-   SELECT id, destination_id, custom_destination FROM trips
-   WHERE destination_id IS NOT NULL OR custom_destination IS NOT NULL;
-  UPDATE route_items r SET city_id = c.id FROM route_cities c WHERE c.trip_id = r.trip_id;
-  UPDATE trips SET destination_id = NULL, custom_destination = NULL
-   WHERE destination_id IS NOT NULL OR custom_destination IS NOT NULL;
  END IF;
+ ALTER TABLE trips DROP COLUMN IF EXISTS custom_destination, DROP COLUMN IF EXISTS destination_id;
  IF NOT EXISTS (SELECT 1 FROM pg_attribute WHERE attrelid = 'trips'::regclass AND attname = 'agreed_option_id' AND NOT attisdropped) THEN
   ALTER TABLE trips ADD COLUMN agreed_option_id bigint REFERENCES poll_options(id) ON DELETE SET NULL;
   UPDATE trips t SET agreed_option_id = (

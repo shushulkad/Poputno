@@ -327,10 +327,10 @@ function VoteForm({ category, minDate, isOwner, onSubmit, onClose }) {
   );
 }
 
-function ExpenseForm({ expense, minDate, members, currentUser, recognizeReceipt, onSubmit, onClose }) {
+function ExpenseForm({ expense, members, currentUser, recognizeReceipt, onSubmit, onClose }) {
   const action = usePendingAction();
   const today = localDate();
-  const defaultExpenseDate = expense?.date?.slice(0, 10) || (minDate && today < minDate ? minDate : today);
+  const defaultExpenseDate = expense?.date?.slice(0, 10) || today;
   const [amount, setAmount] = useState(String(expense?.amount ?? ''));
   const [currency, setCurrency] = useState(expense?.currency || defaultCurrency);
   const initiallyPersonal = Boolean(
@@ -443,7 +443,7 @@ function ExpenseForm({ expense, minDate, members, currentUser, recognizeReceipt,
       </div>
       <div className="trip-edit-two">
         <Field label="Дата">
-          <input name="date" type="date" required min={minDate || undefined} defaultValue={defaultExpenseDate} />
+          <input name="date" type="date" required defaultValue={defaultExpenseDate} />
         </Field>
         <Field label="Кто оплатил">
           <select name="paidById" required defaultValue={expense?.paidById || currentUser.id}>
@@ -655,7 +655,7 @@ export function Modals() {
     case 'edit_expense':
       if (!activeTrip) return null;
       title = type === 'add_expense' ? 'Записать расход' : 'Редактировать расход';
-      content = <ExpenseForm expense={data?.expense} minDate={activeTrip.startDate?.slice(0, 10)} members={activeTrip.members || []} currentUser={currentUser} recognizeReceipt={app.recognizeReceipt} onClose={close}
+      content = <ExpenseForm expense={data?.expense} members={activeTrip.members || []} currentUser={currentUser} recognizeReceipt={app.recognizeReceipt} onClose={close}
         onSubmit={values => type === 'add_expense' ? app.addExpense(values) : app.updateExpense(data.expense.id, values)} />;
       break;
     case 'invite':
