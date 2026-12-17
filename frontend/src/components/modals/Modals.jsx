@@ -406,7 +406,6 @@ function ExpenseForm({ expense, members, currentUser, recognizeReceipt, onSubmit
   function save(values) {
     const spentDate = values.get('date');
     const paidById = values.get('paidById');
-    if (minDate && spentDate < minDate) throw new Error('Дата расхода не может быть раньше начала поездки (' + dateRange(minDate, minDate) + ').');
     if (splitChoice === 'equal' && splitIds.size === 0) throw new Error('Выберите, между кем разделить расход.');
     if (splitChoice === 'items' && (!items.length || itemUnits !== amountUnits)) throw new Error('Сумма позиций должна совпадать с суммой расхода. Проверьте позиции чека.');
     const file = values.get('receipt');
